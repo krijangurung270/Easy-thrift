@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EASY THRIFT – Good Finds. Better Prices.</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--green:#FFFFFF;--cream:#000000;--sage:#2a2a2a;--terra:#BDBDBD;--text:#FFFFFF;--card:#111111;--muted:#A6A6A6;--line:rgba(255,255,255,.18);--on-green:#FFFFFF;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:calc(130px + env(safe-area-inset-top,0px))}
+body{background:var(--cream);color:var(--text);font-family:var(--sans);line-height:1.55}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{background:#000000;color:#000000;border-bottom:1px solid var(--line);padding:10px 12px !important;text-align:center;font-size:.78rem;padding:8px 12px;letter-spacing:.04em}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#000000;color:var(--text);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:700;font-size:1.65rem;letter-spacing:.14em}
+.logo svg{width:22px;height:22px;color:var(--terra)}
+nav.links{display:flex;gap:26px;font-size:.9rem}nav.links a:hover{color:var(--terra)}
+.cartbtn{position:relative;border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:.88rem}
+.cartbtn b{background:var(--terra);color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;font-size:.78rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:64px 0}
+.eyebrow{color:var(--terra);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+h1{font-family:var(--serif);font-size:clamp(2.8rem,6vw,5rem);line-height:1;margin:14px 0 18px;color:var(--text)}
+h1 em{color:var(--terra);font-style:italic}
+.hero p{max-width:460px;color:var(--muted)}
+.slides{display:grid}.slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}.slide.on{opacity:1;visibility:visible}
+.slide .heroart svg.g{transform:translateY(12px);transition:transform .9s}.slide.on .heroart svg.g{transform:none}
+.ctl{display:flex;align-items:center;justify-content:center;gap:16px;padding-bottom:30px}
+.ctl>button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:1.3rem;line-height:1}.ctl>button:hover{background:var(--green);color:#F4EBDD}
+.dots{display:flex;gap:8px}.dots button{width:9px;height:9px;border-radius:99px;background:var(--sage);transition:.3s}.dots button.on{width:28px;background:var(--terra)}
+.btn{display:inline-block;background:var(--green);color:#F4EBDD;padding:13px 28px;border-radius:99px;font-weight:500;margin-top:26px;transition:.2s}
+.btn:hover{background:var(--terra)}.btn.ghost{background:none;border:1px solid var(--green);color:var(--text);margin-left:10px}
+.heroart{background:var(--sage);border-radius:4px;aspect-ratio:1/1;display:grid;place-items:center;position:relative;overflow:hidden}
+.heroart svg.g{width:68%}.tag{position:absolute;bottom:22px;left:22px;background:var(--card);padding:10px 16px;border-radius:14px;font-size:.82rem;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.trust{background:var(--card);border-block:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-block:22px;font-size:.86rem}
+.trust b{display:block;font-family:var(--serif);font-size:1.15rem}
+section.shop{padding:64px 0}
+h2{font-family:var(--serif);font-size:2.3rem}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:22px 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:.86rem;background:var(--card)}
+.chip.on{background:var(--green);color:#F4EBDD;border-color:var(--green)}
+select{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:inherit;font-size:.86rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.pc{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);transition:.25s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(23,44,37,.14)}
+.pic{aspect-ratio:4/5;display:grid;place-items:center;position:relative}.pic svg{width:62%}
+.badge{position:absolute;top:12px;left:12px;background:var(--terra);color:#fff;font-size:.7rem;padding:3px 10px;border-radius:99px}
+.info{padding:14px 16px 18px}.info small{color:var(--muted);font-size:.76rem}
+.info h3{font-size:.98rem;font-weight:500;margin:2px 0 8px}
+.row{display:flex;justify-content:space-between;align-items:center}.price{font-weight:600}
+.add{background:var(--green);color:#F4EBDD;border-radius:99px;padding:7px 14px;font-size:.8rem}.add:hover{background:var(--terra)}
+.sizes{display:flex;gap:6px;margin:0 0 12px}.sizes button{border:1px solid var(--line);border-radius:8px;min-width:32px;padding:3px 6px;font-size:.75rem}.sizes button.on{background:var(--text);color:var(--cream);border-color:var(--text)}
+.story{background:#111111;color:#FFFFFF;border-block:1px solid var(--line);padding:70px 0;text-align:center}
+.story p{max-width:620px;margin:16px auto 0;opacity:.85}.story h2{color:#FFFFFF}
+footer{padding:44px 0 30px;font-size:.88rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer .logo{color:var(--text)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:.25s;z-index:30}.ov.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--cream);z-index:31;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(18px + env(safe-area-inset-bottom,0px))}
+.drawer.on{transform:none}.drawer header{position:static;background:none;color:inherit;display:flex;justify-content:space-between;align-items:center}
+.items{flex:1;overflow:auto;margin:14px 0}.it{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.it .th{width:54px;height:64px;border-radius:10px;display:grid;place-items:center;flex:none}.it .th svg{width:70%}
+.it div.m{flex:1;font-size:.86rem}.it button.x{color:var(--terra);font-size:.8rem}
+.wa{display:block;text-align:center;background:#1f7a4d;color:#fff;border-radius:99px;padding:13px;font-weight:600;margin-top:12px}
+.empty{color:var(--muted);text-align:center;margin-top:60px}
+@media(max-width:780px){nav.links{display:none}.hero{grid-template-columns:1fr;padding:36px 0}.heroart{max-width:340px;margin:auto}.trust .wrap{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.info{padding:12px}.add{padding:6px 10px}}
+.bar span{display:inline-block;background:#FFFFFF;color:#000000;border-radius:999px;padding:6px 20px;font-weight:500;box-shadow:0 2px 10px rgba(255,255,255,.12)}
+.btn,.chip.on,.add,.ctl>button:hover,.badge{color:#000000}.btn.ghost{color:#FFFFFF}
+h1,h2{font-weight:600;letter-spacing:-.01em}.eyebrow{font-family:var(--sans)}
+.pic,.heroart,.it .th{background:#FFFFFF !important}.heroart{border:0}.pic svg,.heroart svg,.th svg{filter:grayscale(1);stroke:none}
+.pc{border-radius:4px}.pic{aspect-ratio:1/1}.it .th{border-radius:4px}.th img{border-radius:4px}.tag{border-radius:4px}
+.pic img,.heroart img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.th img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.chg{position:absolute;right:10px;bottom:10px;background:#FFFFFF;color:#000000;border-radius:99px;padding:5px 12px;font-size:.72rem;font-weight:500;z-index:2}.chg.rs{right:auto;left:10px;background:#000000;color:#FFFFFF;border:1px solid #fff}
+.heroart .chg{bottom:auto;top:16px;right:16px}.heroart .chg.rs{right:auto;left:16px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#FFFFFF;color:#000000;padding:10px 18px;border-radius:99px;font-size:.84rem;z-index:40;opacity:0;pointer-events:none;transition:.3s}#toast.on{opacity:1}
+.bar{color:#FFFFFF;text-align:left;padding:8px 0 !important;border-bottom:1px solid var(--line)}.bi{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:.76rem;letter-spacing:.03em}
+.bi .sep{margin:0 8px;opacity:.5}.br{display:flex;gap:18px}.br a{opacity:.85}.br a:hover{opacity:1;text-decoration:underline}
+@media(max-width:780px){.bl{display:none}.bi{justify-content:center}.br{gap:14px;font-size:.72rem}}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20}.top header{position:static}
+@media(max-width:780px){.bar span{font-size:.72rem;padding:4px 12px}.nav{height:60px}}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;align-items:center;justify-content:center;padding:16px}.mo.on{display:flex}
+.md{background:#111;color:#fff;border:1px solid var(--line);border-radius:12px;width:min(440px,100%);max-height:90vh;overflow:auto;padding:22px;display:grid;gap:12px}.md h3{font-family:var(--serif);font-size:1.6rem}
+.md label{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}.md input,.md select{background:#000;color:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font:inherit}
+.mrow{display:flex;gap:8px;flex-wrap:wrap}.mrow button{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-size:.84rem}.mrow .sv{background:#fff;color:#000;margin-left:auto}
+.lnk{text-decoration:underline;font-size:.84rem;color:var(--muted)}.chg.ed{right:10px;bottom:auto;top:10px}
+body:not(.edit) .chg,body:not(.edit) #addp{display:none}
+.heroart{min-height:280px;width:100%}.heroart svg.g{width:68%;height:68%;display:block}.pic svg{width:62%;height:62%;display:block}.th svg{height:70%;display:block}.slide .heroart svg.g{transform:none}
+.pic.has{aspect-ratio:auto}.pic.has img{position:static;width:100%;height:auto;object-fit:contain;display:block}
+.heroart img{object-fit:contain;background:#FFFFFF}
+.it .th img{object-fit:contain}.it .th.has{height:auto;min-height:64px}
+</style>
+</head>
+<body>
+<div class="top"><div class="bar"><div class="wrap bi"><div class="bl">Kathmandu, Nepal<span class="sep">·</span>Cash on delivery across Nepal</div><div class="br"><a href="https://wa.me/9779845398609" target="_blank" rel="noopener">WhatsApp</a><a href="https://instagram.com/easythrift.np" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@easythrift.np" target="_blank" rel="noopener">TikTok</a></div></div></div>
+<header><div class="wrap nav">
+<a class="logo" href="#top" aria-label="EASY THRIFT"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 3C9 3 4 9 4 15c0 1.6.4 3 1 4 1-4 4-7.500 9-9.500-4 3-6.500 6.500-7.500 11C14 21 20 16 20 3z"/></svg>EASY THRIFT</a>
+<nav class="links"><a href="#shop">Shop</a><a href="#shop" data-go="Women">Women</a><a href="#shop" data-go="Men">Men</a><a href="#story">Our Story</a><a href="pages/login.html">Login</a></nav>
+<button class="cartbtn" id="open">Bag<b id="cnt">0</b></button></div></header></div>
+
+<main id="top">
+<div class="wrap slider" id="slider" aria-roledescription="carousel"><div class="slides" id="slides"></div>
+<div class="ctl"><button id="prev" aria-label="Previous slide">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="Next slide">›</button></div></div>
+<div class="trust"><div class="wrap">
+<div><b>Quality checked</b>Every piece inspected</div><div><b>Easy ordering</b>Checkout via WhatsApp</div><div><b>Cash on delivery</b>Across Nepal</div><div><b>Sustainable</b>Give clothes a second life</div></div></div>
+
+<section class="shop" id="shop"><div class="wrap">
+<span class="eyebrow">The Rack</span><h2>New Arrivals</h2><button class="add" id="addp" style="margin-top:10px">+ Add product</button>
+<div class="tools"><div class="chips" id="chips"></div>
+<select id="sort" aria-label="Sort"><option value="n">Newest</option><option value="l">Price: Low to High</option><option value="h">Price: High to Low</option></select></div>
+<div class="grid" id="grid"></div></div></section>
+
+<section class="story" id="story"><div class="wrap"><span class="eyebrow">Our Story</span><h2>Fashion that feels good twice.</h2>
+<p>EASY THRIFT started with a simple belief: great style shouldn’t cost the earth, or your wallet. We hand-pick quality second-hand clothing, so every find is unique, affordable and kinder to the planet.</p></div></section>
+</main>
+
+<footer><div class="wrap"><div><a class="logo" href="#top">EASY THRIFT</a><p style="margin-top:6px">Good Finds. Better Prices.</p></div>
+<div>Kathmandu, Nepal<br>WhatsApp: <a href="https://wa.me/9779845398609" target="_blank" rel="noopener">Chat with us</a><br>Instagram: <a href="https://instagram.com/easythrift.np" target="_blank" rel="noopener">easythrift.np</a><br>TikTok: <a href="https://www.tiktok.com/@easythrift.np" target="_blank" rel="noopener">easythrift.np</a></div><div>© 2026 EASY THRIFT<br><button class="lnk" id="em">Manage products</button></div></div></footer>
+
+<div class="mo" id="mo"><div class="md"><h3 id="mt">Edit product</h3>
+<label>Name<input id="f-n"></label><label>Price (NPR)<input id="f-p" type="number" min="0"></label>
+<label>Category<select id="f-c"><option>Women</option><option>Men</option></select></label>
+<label>Condition<input id="f-d"></label><label>Sizes (comma separated)<input id="f-s"></label><label>Badge (optional)<input id="f-b"></label>
+<div class="mrow"><button id="f-ph">Change photo</button><button id="f-rs">Reset photo</button></div>
+<div class="mrow"><button id="f-del">Delete</button><button id="f-cx">Cancel</button><button class="sv" id="f-sv">Save</button></div></div></div>
+<div id="toast" role="status"></div>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag"><header><h2 style="font-size:1.6rem">Your Bag</h2><button id="close" aria-label="Close">✕</button></header>
+<div class="items" id="items"></div>
+<div class="row" style="font-weight:600"><span>Total</span><span id="tot">NPR 0</span></div>
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener">Order on WhatsApp</a></aside>
+
+<script>
+const WA="9779845398609";
+const SHAPES={
+tee:'<path d="M30 10l-22 12 8 16 10-5v50h48V33l10 5 8-16L70 10c-3 8-9 12-20 12S33 18 30 10z"/>',
+jacket:'<path d="M32 8L8 22l6 20 10-4v54h52V38l10 4 6-20L68 8c-3 6-9 10-18 10S35 14 32 8z"/><path d="M50 18v74" stroke="rgba(0,0,0,.25)" stroke-width="2" fill="none"/>',
+dress:'<path d="M36 6h8l6 14 6-14h8l4 30-8 6 14 52H22l14-52-8-6z"/>',
+jeans:'<path d="M26 8h48l4 86H55L50 40l-5 54H22z"/>',
+sweater:'<path d="M28 10L6 40l12 8 8-10v54h48V38l8 10 12-8L72 10c-4 6-10 8-22 8s-18-2-22-8z"/>'};
+const P=[
+{id:1,n:"Vintage Denim Jacket",c:"Women",t:"jacket",p:2200,s:["S","M","L"],col:"#5b7fa3",bg:"#e6ece8",cond:"Excellent",b:"New"},
+{id:2,n:"Oversized Cotton Tee",c:"Men",t:"tee",p:650,s:["M","L","XL"],col:"#C77C5B",bg:"#f1e4d6",cond:"Like new"},
+{id:3,n:"Cream Knit Sweater",c:"Women",t:"sweater",p:1400,s:["S","M"],col:"#d8c7a8",bg:"#FFFFFF",cond:"Great",b:"Popular"},
+{id:4,n:"Straight-Fit Blue Jeans",c:"Men",t:"jeans",p:1500,s:["30","32","34"],col:"#3f5f85",bg:"#ece6da",cond:"Excellent"},
+{id:5,n:"Forest Floral Midi Dress",c:"Women",t:"dress",p:1800,s:["S","M","L"],col:"#2e5a47",bg:"#f1e4d6",cond:"Like new",b:"New"},
+{id:6,n:"Retro Windbreaker",c:"Men",t:"jacket",p:1900,s:["M","L"],col:"#d9a441",bg:"#dfe5da",cond:"Great"},
+{id:7,n:"Charcoal Wool Pullover",c:"Men",t:"sweater",p:1600,s:["L","XL"],col:"#3a3a3a",bg:"#EADCC6",cond:"Excellent"},
+{id:8,n:"Terracotta Slip Dress",c:"Women",t:"dress",p:1700,s:["XS","S","M"],col:"#C77C5B",bg:"#e9efe6",cond:"Like new",b:"Last one"},
+{id:9,n:"Wide-Leg Black Denim",c:"Women",t:"jeans",p:1550,s:["S","M","L"],col:"#2a2a2a",bg:"#f1e4d6",cond:"Great"},
+{id:10,n:"Striped Cotton Tee",c:"Women",t:"tee",p:700,s:["S","M"],col:"#172C25",bg:"#e6ece8",cond:"Excellent"}];
+const svg=(t,c,cls="")=>`<svg class="${cls}" viewBox="0 0 100 100" fill="${c}" aria-hidden="true">${SHAPES[t]}</svg>`;
+const $=s=>document.querySelector(s),fmt=n=>"NPR "+n.toLocaleString("en-IN");
+function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),3200)}
+let photos={};try{photos=JSON.parse(localStorage.getItem("et-photos")||"{}")}catch(e){}
+const persist=()=>{try{localStorage.setItem("et-photos",JSON.stringify(photos))}catch(e){toast("Photo too large to keep after refresh")}};
+const art=(k,t,c,n,cls="")=>photos[k]?`<img src="${photos[k]}" alt="${n}">`:svg(t,c,cls);
+const btn=k=>`<button class="chg" data-k="${k}">Change photo</button>${photos[k]?`<button class="chg rs" data-rs="${k}">Reset</button>`:""}`;
+const inp=document.createElement("input");inp.type="file";inp.accept="image/*";let fk=null;
+inp.onchange=()=>{const f=inp.files[0];if(!f||!fk)return;const k=fk,r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(1,800/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=im.width*m;cv.height=im.height*m;cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);photos[k]=cv.toDataURL("image/jpeg",.8);persist();refresh()};im.src=r.result};r.readAsDataURL(f);inp.value=""};
+try{const sp=JSON.parse(localStorage.getItem("et-products")||"null");if(Array.isArray(sp)&&sp.length){P.length=0;P.push(...sp)}}catch(e){}
+const saveP=()=>{try{localStorage.setItem("et-products",JSON.stringify(P))}catch(e){toast("Could not save changes")}};
+function refresh(){grid();render();slides(typeof cur=="number"?cur:0)}
+let cat="All",sort="n",cart=[],pick={};
+try{cart=JSON.parse(localStorage.getItem("et-cart")||"[]")}catch(e){}
+function save(){try{localStorage.setItem("et-cart",JSON.stringify(cart))}catch(e){}}
+const S=[
+{e:"Pre-loved · Hand-picked · Nepal",h:"Good Finds.<br><em>Better Prices.</em>",p:"Premium thrift clothing, carefully selected and priced for real life. Wear something with a story and give fashion a second chapter.",b:"Shop New Arrivals",l:"#shop",t:"jacket",c:"#252525",bg:"#FFFFFF",tag:"New drop · 24 pieces added this week"},
+{e:"This week’s drop",h:"Dresses, denim<br>&amp; <em>cosy knits.</em>",p:"Fresh pieces from our latest hand-picked haul. Every item is quality checked and one of a kind.",b:"Shop Women",l:"#shop",go:"Women",t:"dress",c:"#C77C5B",bg:"#EADCC6",tag:"Hand-picked every week"},
+{e:"Sustainable style",h:"Wear it again.<br><em>Love it more.</em>",p:"Every thrifted piece keeps clothing out of landfill, and keeps your wardrobe fresh without the full price.",b:"Shop Men",l:"#shop",go:"Men",t:"sweater",c:"#3a3a3a",bg:"#FFFFFF",tag:"Cash on delivery across Nepal"}];
+function slides(k){$("#slides").innerHTML=S.map((s,i)=>`<div class="slide hero ${i==k?"on":""}" role="group" aria-label="Slide ${i+1} of ${S.length}"><div><span class="eyebrow">${s.e}</span><h1>${s.h}</h1><p>${s.p}</p><a class="btn" href="${s.l}" ${s.go?`data-go="${s.go}"`:""}>${s.b}</a><a class="btn ghost" href="#story">Why thrift?</a></div><div class="heroart ${photos["s"+i]?"has":""}" style="background:${s.bg}">${art("s"+i,s.t,s.c,"","g")}<div class="tag">${s.tag}</div>${btn("s"+i)}</div></div>`).join("")}slides(0);
+$("#dots").innerHTML=S.map((_,i)=>`<button class="${i?"":"on"}" data-d="${i}" aria-label="Go to slide ${i+1}"></button>`).join("");
+let cur=0,timer;
+function go(n){cur=(n+S.length)%S.length;document.querySelectorAll(".slide").forEach((el,i)=>el.classList.toggle("on",i==cur));document.querySelectorAll(".dots button").forEach((el,i)=>el.classList.toggle("on",i==cur))}
+function auto(){clearInterval(timer);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)timer=setInterval(()=>go(cur+1),5000)}
+$("#prev").onclick=()=>{go(cur-1);auto()};$("#next").onclick=()=>{go(cur+1);auto()};
+$("#dots").onclick=e=>{if(e.target.dataset.d){go(+e.target.dataset.d);auto()}};
+$("#slider").addEventListener("mouseenter",()=>clearInterval(timer));$("#slider").addEventListener("mouseleave",auto);
+let sx=0;$("#slider").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+$("#slider").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50){go(cur+(d<0?1:-1));auto()}});
+auto();
+const cats=["All","Women","Men"];
+function chips(){$("#chips").innerHTML=cats.map(c=>`<button class="chip ${c==cat?"on":""}" data-c="${c}">${c}</button>`).join("")}
+function grid(){let l=P.filter(p=>cat=="All"||p.c==cat);
+if(sort=="l")l=[...l].sort((a,b)=>a.p-b.p);if(sort=="h")l=[...l].sort((a,b)=>b.p-a.p);
+$("#grid").innerHTML=l.map(p=>{const s=pick[p.id]||p.s[0];return `<article class="pc"><div class="pic ${photos["p"+p.id]?"has":""}" style="background:${p.bg}">${p.b?`<span class="badge">${p.b}</span>`:""}${art("p"+p.id,p.t,p.col,p.n)}${btn("p"+p.id)}<button class="chg ed" data-e="${p.id}">Edit</button></div>
+<div class="info"><small>${p.c} · ${p.cond}</small><h3>${p.n}</h3>
+<div class="sizes">${p.s.map(z=>`<button data-p="${p.id}" data-z="${z}" class="${z==s?"on":""}">${z}</button>`).join("")}</div>
+<div class="row"><span class="price">${fmt(p.p)}</span><button class="add" data-a="${p.id}">Add to bag</button></div></div></article>`}).join("")}
+function render(){const n=cart.reduce((a,i)=>a+i.q,0),tot=cart.reduce((a,i)=>a+i.q*i.p,0);
+$("#cnt").textContent=n;$("#tot").textContent=fmt(tot);
+$("#items").innerHTML=cart.length?cart.map((i,k)=>{const p=P.find(x=>x.id==i.id);return `<div class="it"><div class="th ${photos["p"+p.id]?"has":""}" style="background:${p.bg}">${art("p"+p.id,p.t,p.col,p.n)}</div><div class="m"><b>${p.n}</b><br>Size ${i.z} · Qty ${i.q}<br>${fmt(i.p*i.q)}</div><button class="x" data-r="${k}">Remove</button></div>`}).join(""):'<p class="empty">Your bag is empty.<br>Go find something good.</p>';
+const msg=`Hello EASY THRIFT! I’d like to order:\n`+cart.map(i=>`• ${P.find(x=>x.id==i.id).n} (Size ${i.z}) × ${i.q} – ${fmt(i.p*i.q)}`).join("\n")+`\n\nTotal: ${fmt(tot)}\nName:\nAddress:\nPhone:`;
+$("#wa").href=cart.length?`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`:"#";save()}
+function drawer(o){$("#drawer").classList.toggle("on",o);$("#ov").classList.toggle("on",o)}
+document.addEventListener("click",e=>{const t=e.target;
+if(t.dataset.c){cat=t.dataset.c;chips();grid()}
+if(t.dataset.go){cat=t.dataset.go;chips();grid()}
+if(t.dataset.z){pick[t.dataset.p]=t.dataset.z;grid()}
+if(t.dataset.a){const p=P.find(x=>x.id==t.dataset.a),z=pick[p.id]||p.s[0],f=cart.find(i=>i.id==p.id&&i.z==z);f?f.q++:cart.push({id:p.id,z,q:1,p:p.p});render();drawer(true)}
+if(t.dataset.r){cart.splice(+t.dataset.r,1);render()}
+if(t.dataset.k){fk=t.dataset.k;inp.click()}
+if(t.dataset.rs){delete photos[t.dataset.rs];persist();refresh()}
+if(t.dataset.e)openEd(+t.dataset.e);
+if(t.id=="open")drawer(true);if(t.id=="close"||t.id=="ov")drawer(false)});
+$("#sort").onchange=e=>{sort=e.target.value;grid()};
+$("#wa").addEventListener("click",e=>{if(!cart.length)e.preventDefault()});
+chips();grid();render();
+let eid=null,isNew=false,dc=false;
+function openEd(id){isNew=!id;eid=id||Math.max(0,...P.map(x=>x.id))+1;const p=id?P.find(x=>x.id==id):{n:"",p:0,c:"Women",cond:"Great",s:["M"],b:""};
+$("#mt").textContent=id?"Edit product":"Add product";$("#f-n").value=p.n;$("#f-p").value=p.p;$("#f-c").value=p.c;$("#f-d").value=p.cond;$("#f-s").value=p.s.join(", ");$("#f-b").value=p.b||"";$("#f-del").style.display=id?"":"none";$("#mo").classList.add("on")}
+function closeEd(){dc=false;$("#f-del").textContent="Delete";$("#mo").classList.remove("on")}
+$("#f-ph").onclick=()=>{fk="p"+eid;inp.click()};
+$("#f-rs").onclick=()=>{delete photos["p"+eid];persist();refresh()};
+$("#f-cx").onclick=()=>{if(isNew){delete photos["p"+eid];persist()}closeEd();refresh()};
+$("#f-sv").onclick=()=>{const n=$("#f-n").value.trim();if(!n){toast("Please enter a name");return}
+let s=$("#f-s").value.split(",").map(x=>x.trim()).filter(Boolean);if(!s.length)s=["Free"];
+const o={id:eid,n,p:Math.max(0,+$("#f-p").value||0),c:$("#f-c").value,cond:$("#f-d").value.trim()||"Great",s,b:$("#f-b").value.trim()};
+const i=P.findIndex(x=>x.id==eid);if(i>=0)P[i]={...P[i],...o};else P.unshift({...o,t:"tee",col:"#888888",bg:"#FFFFFF"});
+delete pick[eid];saveP();closeEd();refresh();toast("Product saved")};
+$("#f-del").onclick=()=>{if(!dc){dc=true;$("#f-del").textContent="Tap again to delete";return}
+const i=P.findIndex(x=>x.id==eid);if(i>=0)P.splice(i,1);delete photos["p"+eid];persist();cart=cart.filter(c=>c.id!=eid);saveP();closeEd();refresh()};
+$("#addp").onclick=()=>openEd(null);
+$("#em").onclick=()=>{const on=document.body.classList.toggle("edit");$("#em").textContent=on?"Exit edit mode":"Manage products";if(on)toast("Edit mode on: use Edit on any product")};
+</script>
+</body>
+</html>
